@@ -1,0 +1,58 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: pern-locker-postgres
+    environment:
+      POSTGRES_DB: pern_locker
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - pern_locker_postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d pern_locker"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  qmd:
+    profiles: ["search"]
+    build:
+      context: ../services/qmd
+    environment:
+      QMD_PORT: 9600
+      QMD_API_SECRET: "${QMD_API_SECRET:-}"
+      QMD_DATA_DIR: /data/qmd
+    ports:
+      - "9600:9600"
+    volumes:
+      - pern_locker_qmd:/data/qmd
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:9600/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  fts:
+    profiles: ["search"]
+    build:
+      context: ../services/fts
+    environment:
+      FTS_PORT: 9700
+      FTS_API_SECRET: "${FTS_API_SECRET:-}"
+      FTS_DATA_DIR: /data/fts
+    ports:
+      - "9700:9700"
+    volumes:
+      - pern_locker_fts:/data/fts
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:9700/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pern_locker_postgres:
+  pern_locker_qmd:
+  pern_locker_fts:

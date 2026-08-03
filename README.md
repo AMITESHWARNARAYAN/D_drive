@@ -1,87 +1,93 @@
-# Locker — PERN edition
+# D_Drive — Full-Stack Private Cloud Storage & AI Workspace
 
-A clean-room starter implementation of Locker using the PERN stack:
+**D_Drive** is an enterprise-grade, high-performance private cloud storage and local AI workspace platform built on the **PERN** stack (**PostgreSQL, Express, React, Node.js**).
 
-- **React + Vite** client
-- **Express + Node.js** REST API
-- **PostgreSQL** database (not MongoDB)
-- Local disk storage for uploaded file bytes; the PostgreSQL database holds metadata
+D_Drive provides secure file management, chunked resumable uploads, Content-Addressable Storage (CAS), full-text & vector semantic document search, native PDF text extraction, trackable sharing links, and an integrated AI assistant powered by Google Gemini and local LLMs.
 
-The original Next.js/tRPC implementation in the repository root is intentionally untouched. This folder is a standalone replacement you can extend.
+---
 
-## Included in this first version
+## ⚡ Key Features
 
-- Email/password registration and login using bcrypt and JWT
-- A personal workspace created automatically at registration
-- Create folders, browse folders, upload files, search, and download
-- Create public download links, optionally with a password, expiry, and download limit
-- A responsive React dashboard modeled around Locker’s file workspace experience
+- 🔐 **Authentication & RBAC**: JWT + bcrypt authentication, workspace isolation, and custom role-based access control.
+- 📁 **File & Folder Management**: Dynamic folder hierarchy, multi-file uploads, drag-and-drop file movement, and recursive folder deletion.
+- ⚡ **Chunked Resumable Uploads & CAS**: High-speed chunked file uploads with SHA-256 Content-Addressable Storage (CAS) instant deduplication.
+- 🧠 **Dual-Engine Search**:
+  - **Full-Text Search (FTS)**: Instant phrase matching across workspace document contents.
+  - **Vector Semantic Search (QMD)**: Concept-based search that finds relevant text even without exact keyword matches.
+- 📄 **Native Document Extraction**: Built-in native PDF text extraction (`pdf-parse`) and OCR integration.
+- 🤖 **AI Assistant with Document Context (RAG)**:
+  - Powered by **Google Gemini 3.6 Flash** and local **Ollama** LLMs.
+  - Direct file attachment capability (`+ Attach file for AI context`) to feed document contents into AI queries.
+- 🔗 **Trackable Share Links**: Generate secure download & viewing links with optional password protection, expiration dates, and view counts.
+- 📚 **Knowledge Bases**: Tag-based dynamic document collections for local AI context.
+- ⚙️ **Account Settings & Security**: Profile management, password updates, and self-service account deletion.
+- 💻 **Virtual Workspace Terminal**: Read-only virtual shell (`pwd`, `ls`, `cd`, `cat`, `grep`, `find`) for exploring your workspace via CLI.
 
-## Run locally
+---
 
-1. Start PostgreSQL:
+## 🛠️ Technology Stack
 
-   ```bash
-   docker compose up -d
-   ```
+- **Frontend**: React 18, Vite, TypeScript, Lucide Icons, Vanilla CSS (Glassmorphism design system)
+- **Backend**: Node.js, Express, TypeScript, PostgreSQL (`pg`), JWT, bcrypt
+- **Search & AI Engines**: QMD (Vector Search), FTS (Full-Text Search), Google Gemini 3.6 Flash API, Ollama
+- **Database & Storage**: PostgreSQL (relational metadata), Local Storage / Disk Blobs
 
-2. Copy `.env.example` to `.env` and set a real `JWT_SECRET`. The React client also reads its `VITE_` variables from this same root `.env` file.
+---
 
-3. Install packages and create tables:
+## 🚀 Quick Start (Run Locally)
 
-   ```bash
-   npm install
-   npm run db:migrate
-   ```
-
-4. Start client and server:
-
-   ```bash
-   npm run dev
-   ```
-
-   Open `http://localhost:5173`.
-
-## Local semantic search
-
-Locker can run semantic and full-text search entirely on your machine using the original Locker QMD and FTS services. They store embeddings and FTS5 indexes in local Docker volumes and do not use an API key or paid search provider.
+### 1. Database Setup
+Ensure PostgreSQL is running locally or via Docker:
 
 ```bash
-docker compose --profile search up -d
+docker compose up -d
 ```
 
-Keep `QMD_SERVICE_URL=http://localhost:9600` and `FTS_SERVICE_URL=http://localhost:9700` in `.env`. New text, Markdown, JSON, XML, and JavaScript/TypeScript uploads are indexed automatically. Query `GET /api/search?query=<text>` to receive filename, full-text, and semantic-content matches.
+### 2. Environment Configuration
+Copy `.env.example` to `.env` and set your credentials:
 
-## Local AI assistant
+```env
+PORT=4000
+DATABASE_URL=postgresql://postgres:postgres@localhost:5432/pern_locker
+JWT_SECRET=your_secure_jwt_secret
+GEMINI_API_KEY=your_gemini_api_key
+OLLAMA_MODEL=llama3.2
+```
 
-The assistant uses [Ollama](https://ollama.com/) locally rather than a paid model API. Install Ollama, then download a model once:
+### 3. Install Dependencies & Run Database Migrations
 
 ```bash
-ollama pull llama3.2
+npm install
+npm run db:migrate
 ```
 
-The assistant API uses the local semantic index to provide matching workspace-file context. Set `OLLAMA_MODEL` if you use another locally installed model.
+### 4. Start Development Server
 
-## Local image and PDF transcription
+```bash
+npm run dev
+```
 
-The transcription API uses free local command-line software, not an OCR API:
+Open `http://localhost:5173` in your browser.
 
-- Install **Tesseract OCR** for image files.
-- Install **Poppler** (`pdftotext`) for PDFs.
+---
 
-After adding either tool to your system `PATH`, call `POST /api/transcriptions/:fileId`. Extracted text is stored in PostgreSQL and added to both local search indexes.
+## 📜 API Architecture
 
-## Why this is PERN, not MERN
+| Category | Endpoint | Description |
+| --- | --- | --- |
+| **Auth** | `POST /api/auth/register` | Register new user & workspace |
+| **Auth** | `POST /api/auth/login` | Authenticate user |
+| **Users** | `PATCH /api/users/me` | Update user profile |
+| **Users** | `DELETE /api/users/me` | Delete account & files |
+| **Files** | `GET /api/items` | List folders & files |
+| **Files** | `POST /api/files` | Upload file |
+| **Folders**| `DELETE /api/folders/:id` | Recursive folder cleanup |
+| **AI** | `POST /api/assistant/conversations/:id/messages` | AI Chat with file context |
+| **Search** | `GET /api/search` | Full-text & vector semantic search |
 
-MERN specifically means MongoDB, Express, React, and Node. Since you chose PostgreSQL, this is conventionally called **PERN**. PostgreSQL replaces MongoDB while React, Express, and Node remain the same.
+---
 
-## Main routes
+## 👨‍💻 Author
 
-| Area | Route |
-| --- | --- |
-| Auth | `POST /api/auth/register`, `POST /api/auth/login` |
-| Current workspace | `GET /api/workspaces/current` |
-| Browser contents | `GET /api/items?parentId=<uuid>` |
-| Folders | `POST /api/folders` |
-| Upload / download | `POST /api/files`, `GET /api/files/:id/download` |
-| Share links | `POST /api/shares`, `GET /api/shares/:token` |
+**Amiteshwar Narayan**  
+GitHub: [@AMITESHWARNARAYAN](https://github.com/AMITESHWARNARAYAN)

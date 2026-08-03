@@ -6,26 +6,26 @@ D_Drive provides secure file management, chunked resumable uploads, Content-Addr
 
 ---
 
-## ⚡ Key Features
+##  Key Features
 
-- 🔐 **Authentication & RBAC**: JWT + bcrypt authentication, workspace isolation, and custom role-based access control.
-- 📁 **File & Folder Management**: Dynamic folder hierarchy, multi-file uploads, drag-and-drop file movement, and recursive folder deletion.
-- ⚡ **Chunked Resumable Uploads & CAS**: High-speed chunked file uploads with SHA-256 Content-Addressable Storage (CAS) instant deduplication.
-- 🧠 **Dual-Engine Search**:
+-  **Authentication & RBAC**: JWT + bcrypt authentication, workspace isolation, and custom role-based access control.
+-  **File & Folder Management**: Dynamic folder hierarchy, multi-file uploads, drag-and-drop file movement, and recursive folder deletion.
+-  **Chunked Resumable Uploads & CAS**: High-speed chunked file uploads with SHA-256 Content-Addressable Storage (CAS) instant deduplication.
+-  **Dual-Engine Search**:
   - **Full-Text Search (FTS)**: Instant phrase matching across workspace document contents.
   - **Vector Semantic Search (QMD)**: Concept-based search that finds relevant text even without exact keyword matches.
-- 📄 **Native Document Extraction**: Built-in native PDF text extraction (`pdf-parse`) and OCR integration.
-- 🤖 **AI Assistant with Document Context (RAG)**:
+-  **Native Document Extraction**: Built-in native PDF text extraction (`pdf-parse`) and OCR integration.
+-  **AI Assistant with Document Context (RAG)**:
   - Powered by **Google Gemini 3.6 Flash** and local **Ollama** LLMs.
   - Direct file attachment capability (`+ Attach file for AI context`) to feed document contents into AI queries.
-- 🔗 **Trackable Share Links**: Generate secure download & viewing links with optional password protection, expiration dates, and view counts.
-- 📚 **Knowledge Bases**: Tag-based dynamic document collections for local AI context.
-- ⚙️ **Account Settings & Security**: Profile management, password updates, and self-service account deletion.
-- 💻 **Virtual Workspace Terminal**: Read-only virtual shell (`pwd`, `ls`, `cd`, `cat`, `grep`, `find`) for exploring your workspace via CLI.
+-  **Trackable Share Links**: Generate secure download & viewing links with optional password protection, expiration dates, and view counts.
+-  **Knowledge Bases**: Tag-based dynamic document collections for local AI context.
+-  **Account Settings & Security**: Profile management, password updates, and self-service account deletion.
+-  **Virtual Workspace Terminal**: Read-only virtual shell (`pwd`, `ls`, `cd`, `cat`, `grep`, `find`) for exploring your workspace via CLI.
 
 ---
 
-## 🛠️ Technology Stack
+##  Technology Stack
 
 - **Frontend**: React 18, Vite, TypeScript, Lucide Icons, Vanilla CSS (Glassmorphism design system)
 - **Backend**: Node.js, Express, TypeScript, PostgreSQL (`pg`), JWT, bcrypt
@@ -34,7 +34,7 @@ D_Drive provides secure file management, chunked resumable uploads, Content-Addr
 
 ---
 
-## 🚀 Quick Start (Run Locally)
+##  Quick Start (Run Locally)
 
 ### 1. Database Setup
 Ensure PostgreSQL is running locally or via Docker:
@@ -71,7 +71,7 @@ Open `http://localhost:5173` in your browser.
 
 ---
 
-## 📜 API Architecture
+##  API Architecture
 
 | Category | Endpoint | Description |
 | --- | --- | --- |
@@ -87,7 +87,7 @@ Open `http://localhost:5173` in your browser.
 
 ---
 
-## 👨‍💻 Author
+##  Author
 
 **Amiteshwar Narayan**  
 GitHub: [@AMITESHWARNARAYAN](https://github.com/AMITESHWARNARAYAN)
